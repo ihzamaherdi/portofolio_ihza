@@ -1,0 +1,95 @@
+/* Palette "studio-night". Generated from the skill's design-systems/studio-night/ by scaffold.mjs. */
+@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap");
+
+@layer theme {
+/* ==========================================================================
+   Design system: Studio Night
+   Dark studio. Charcoal ground, warm white ink, one coral accent. Night in both themes.
+   This file is the ONLY thing that changes when you switch design systems.
+   Every variable below is part of the token contract (see design-systems/README.md).
+   ========================================================================== */
+
+
+:root {
+  color-scheme: dark;
+
+  /* ---- Type ---------------------------------------------------------- */
+  --font-display: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --fw-display: 700;
+  --fw-body: 400;
+  --fw-strong: 600;
+
+  /* Fluid scale, tuned for 360px -> 1440px viewports */
+  --fs-xs: 0.8125rem;                                    /* 13 */
+  --fs-sm: 0.9375rem;                                    /* 15 */
+  --fs-md: clamp(1rem, 0.96rem + 0.18vw, 1.0625rem);     /* 16 -> 17 */
+  --fs-lg: clamp(1.125rem, 1.04rem + 0.38vw, 1.375rem);  /* 18 -> 22 */
+  --fs-xl: clamp(1.375rem, 1.18rem + 0.85vw, 2rem);      /* 22 -> 32 */
+  --fs-2xl: clamp(1.75rem, 1.36rem + 1.7vw, 3rem);       /* 28 -> 48 */
+  --fs-3xl: clamp(2.25rem, 1.55rem + 3.1vw, 4.5rem);     /* 36 -> 72 */
+  --fs-display: clamp(2.6rem, 1.4rem + 5.4vw, 6.75rem);  /* 42 -> 108 */
+
+  --lh-tight: 1.02;
+  --lh-snug: 1.18;
+  --lh-body: 1.6;
+  --tracking-display: -0.045em;
+  --tracking-heading: -0.02em;
+  --measure: 62ch;
+
+  /* ---- Space (4px base) --------------------------------------------- */
+  --space-1: 0.25rem;  /* 4 */
+  --space-2: 0.5rem;   /* 8 */
+  --space-3: 0.75rem;  /* 12 */
+  --space-4: 1rem;     /* 16 */
+  --space-5: 1.5rem;   /* 24 */
+  --space-6: 2rem;     /* 32 */
+  --space-7: 3rem;     /* 48 */
+  --space-8: 4rem;     /* 64 */
+  --space-9: 6rem;     /* 96 */
+  --space-10: 8rem;    /* 128 */
+  --section-y: clamp(4.5rem, 2.8rem + 7vw, 9rem);
+
+  /* ---- Layout -------------------------------------------------------- */
+  --maxw: 1240px;
+  --gutter: clamp(1rem, 0.45rem + 2.6vw, 2.5rem);
+  --header-h: 68px;
+
+  /* ---- Shape --------------------------------------------------------- */
+  --radius-s: 6px;
+  --radius-m: 16px;
+  --radius-l: 28px;
+  --radius-pill: 999px;
+  --border-w: 1px;
+  --shadow-card: none;              /* this system uses lines, not shadows */
+
+  /* ---- Colour (flat; no gradients) ---------------------------------- */
+  --c-bg: light-dark(#101114, #101114);
+  --c-surface: light-dark(#17181c, #17181c);
+  --c-surface-2: light-dark(#1f2026, #1f2026);
+  --c-ink: light-dark(#f2f1ec, #f2f1ec);
+  --c-ink-2: light-dark(#a6a7ad, #a6a7ad);   /* muted text, still AA on bg */
+  --c-line: light-dark(#2a2b31, #2a2b31);
+  --c-accent: light-dark(#ff6a4d, #ff6a4d);
+  --c-accent-ink: light-dark(#101114, #101114); /* text placed on accent */
+  --c-focus: light-dark(#ff8f78, #ff8f78);
+  --c-ok: light-dark(#4cd28a, #4cd28a);
+  --c-danger: light-dark(#b42318, #ff8a7a); /* form errors */
+
+  /* Colours the 3D hero reads (resolved through a probe element) */
+  --c-3d-base: light-dark(#4a4b53, #4a4b53);
+  --c-3d-accent: var(--c-accent);
+
+  /* ---- Motion personality ------------------------------------------- */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-1: 0.2s;
+  --dur-2: 0.45s;
+  --dur-3: 0.9s;
+  --motion-intensity: 1;   /* 0 = none, 0.5 = subtle, 1 = full; read by js/motion.js */
+  --hero-3d: 1;            /* 1 = three.js hero on, 0 = static SVG art */
+}
+
+:root[data-theme="light"] { color-scheme: dark; }
+:root[data-theme="dark"]  { color-scheme: dark; }
+}

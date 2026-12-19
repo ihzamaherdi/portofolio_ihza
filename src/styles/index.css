@@ -1,0 +1,113 @@
+/* ==========================================================================
+   Tailwind entry. The palette (src/palettes/<id>.css) defines the design
+   tokens (--c-*, --space-*, --fs-*, …); this file maps them onto Tailwind's
+   theme, so every utility is a token:
+
+     colours   bg-bg  bg-surface  bg-surface-2  text-ink  text-ink-2  border-line
+               bg-accent  text-accent-ink  text-focus  text-ok  text-danger
+               bg-a2  text-a2-ink  bg-t1 … bg-t4  bg-hl  (template colours, see each template.css)
+     space     p-1 … p-10 = --space-1 … --space-10 (the palette's 8px grid),
+               py-section, px-gutter, top-header
+     type      font-display  font-body  text-xs … text-3xl  text-display
+               font-head (display weight)  font-strong  leading-tight|snug|body
+               tracking-display  tracking-heading
+     shape     rounded-sm|md|lg|pill  shadow-card  hair (border of --border-w)
+     motion    ease-out  ease-in-out  duration-(--dur-1|2|3)
+     width     max-w-measure  max-w-maxw
+
+   Template-only details that utilities cannot say well (keyframes, clip paths,
+   paper grain, nth-child rhythms) live in src/templates/<id>/template.css.
+   ========================================================================== */
+@layer theme, base, components, utilities, palette;
+@import "tailwindcss";
+@import "lenis/dist/lenis.css";
+@import "./base.css";
+
+@theme inline {
+  --color-*: initial;
+  --color-bg: var(--c-bg);
+  --color-surface: var(--c-surface);
+  --color-surface-2: var(--c-surface-2);
+  --color-ink: var(--c-ink);
+  --color-ink-2: var(--c-ink-2);
+  --color-line: var(--c-line);
+  --color-accent: var(--c-accent);
+  --color-accent-ink: var(--c-accent-ink);
+  --color-focus: var(--c-focus);
+  --color-ok: var(--c-ok);
+  --color-danger: var(--c-danger);
+  --color-a2: var(--a2);
+  --color-a2-ink: var(--a2-ink);
+  --color-t1: var(--t1);
+  --color-t2: var(--t2);
+  --color-t3: var(--t3);
+  --color-t4: var(--t4);
+  --color-hl: var(--hl);
+  --color-hl-ink: var(--hl-ink);
+  --color-panel: var(--panel-bg);
+  --color-panel-ink: var(--panel-ink);
+  --color-black: black;
+
+  --font-*: initial;
+  --font-display: var(--font-display);
+  --font-body: var(--font-body);
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --font-weight-head: var(--fw-display);
+  --font-weight-strong: var(--fw-strong);
+  --font-weight-body: var(--fw-body);
+
+  --text-*: initial;
+  --text-xs: var(--fs-xs);
+  --text-sm: var(--fs-sm);
+  --text-md: var(--fs-md);
+  --text-lg: var(--fs-lg);
+  --text-xl: var(--fs-xl);
+  --text-2xl: var(--fs-2xl);
+  --text-3xl: var(--fs-3xl);
+  --text-display: var(--fs-display);
+
+  --leading-tight: var(--lh-tight);
+  --leading-snug: var(--lh-snug);
+  --leading-body: var(--lh-body);
+  --tracking-display: var(--tracking-display);
+  --tracking-heading: var(--tracking-heading);
+
+  --spacing-1: var(--space-1);
+  --spacing-2: var(--space-2);
+  --spacing-3: var(--space-3);
+  --spacing-4: var(--space-4);
+  --spacing-5: var(--space-5);
+  --spacing-6: var(--space-6);
+  --spacing-7: var(--space-7);
+  --spacing-8: var(--space-8);
+  --spacing-9: var(--space-9);
+  --spacing-10: var(--space-10);
+  --spacing-section: var(--section-y);
+  --spacing-gutter: var(--gutter);
+  --spacing-header: var(--header-h);
+
+  --radius-*: initial;
+  --radius-sm: var(--radius-s);
+  --radius-md: var(--radius-m);
+  --radius-lg: var(--radius-l);
+  --radius-pill: var(--radius-pill);
+
+  --shadow-*: initial;
+  --shadow-card: var(--shadow-card);
+
+  --ease-*: initial;
+  --ease-out: var(--ease-out);
+  --ease-in-out: var(--ease-in-out);
+
+  --container-measure: var(--measure);
+  --container-maxw: var(--maxw);
+}
+
+/* Borders at the palette's hairline width. Colour them with border-line, border-ink, … */
+@utility hair { border-width: var(--border-w); border-style: solid; }
+@utility hair-t { border-top-width: var(--border-w); border-top-style: solid; }
+@utility hair-b { border-bottom-width: var(--border-w); border-bottom-style: solid; }
+@utility hair-l { border-left-width: var(--border-w); border-left-style: solid; }
+@utility hair-r { border-right-width: var(--border-w); border-right-style: solid; }
+@utility hair-y { border-block-width: var(--border-w); border-block-style: solid; }
+@utility hair-x { border-inline-width: var(--border-w); border-inline-style: solid; }
